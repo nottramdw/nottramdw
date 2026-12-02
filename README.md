@@ -1,20 +1,30 @@
-# Nguyễn Hữu Ngọc Dương
+# Hi, I’m Nguyễn Hữu Ngọc Dương
 
-**Full-Stack & AI Application Developer · Hanoi, Vietnam**
+**Full-stack developer in Hanoi, Vietnam.** I build e-commerce software, AI-assisted workflows, and tools I want to use myself.
 
-I build e-commerce platforms, AI document workflows, and developer tools. My web work spans React and Next.js interfaces, APIs, PostgreSQL, and deployment. I also build desktop tools with Rust and Tauri.
+[LinkedIn](https://www.linkedin.com/in/nguyenhuungocduong/)
 
 ## Open-source projects
 
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [betaMultiAgent](https://github.com/nottramdw/betaMultiAgent) | Runs coding agents in isolated Git worktrees with permission rules and budget limits. [Releases](https://github.com/nottramdw/betaMultiAgent/releases) | TypeScript, Node.js, Rust |
-| [betaClean](https://github.com/nottramdw/betaClean) | Finds large and duplicate files, monitors processes, and runs local malware scans on Windows and macOS. [Releases](https://github.com/nottramdw/betaClean/releases) | Rust, Tauri, React, ClamAV |
-| [BetaZalo](https://github.com/nottramdw/BetaZalo) | Launches multiple Zalo desktop accounts with separate data directories on Windows and macOS. | Rust, Win32, Swift, AppKit |
+### [betaMultiAgent](https://github.com/nottramdw/betaMultiAgent)
+
+Run Claude and Grok in separate Git worktrees so agents can work on the same repository without sharing a checkout. Set permission rules and spending limits per workflow.
+
+`TypeScript` · `Node.js` · `Rust` · [Download a release](https://github.com/nottramdw/betaMultiAgent/releases)
+
+### [betaClean](https://github.com/nottramdw/betaClean)
+
+Find large files and duplicates, monitor running processes, and scan locally with ClamAV. Built for Windows and macOS.
+
+`Rust` · `Tauri` · `React` · [Download a release](https://github.com/nottramdw/betaClean/releases)
+
+### [BetaZalo](https://github.com/nottramdw/BetaZalo)
+
+Open multiple Zalo desktop accounts on one computer. Each account runs with a separate data directory.
+
+`Rust / Win32` · `Swift / AppKit`
 
 ## Selected application work
 
-- **Multi-tenant e-commerce** — Built storefront themes, custom-domain workflows, and an MCP service for product search and description drafting.
-- **Document automation** — Built a Laravel queue pipeline that extracts structured data from Vietnamese business documents and rechecks low-confidence fields before they reach case records.
-
-[Email](mailto:nguyenhuungocduonghd@gmail.com)
+- **Multi-tenant e-commerce.** At ECOMMUA, I helped build storefronts with per-store themes and domains, and built an MCP service for catalog search and product-description drafting.
+- **Document automation.** For a legal operations team, I built a Laravel queue that extracts fields from Vietnamese paperwork and runs a second check on uncertain results before they enter the case record.
