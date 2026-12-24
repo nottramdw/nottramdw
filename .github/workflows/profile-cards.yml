@@ -1,0 +1,46 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 03:17 in Hanoi
+  workflow_dispatch:
+  push:
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch
+        env:
+          # Optional: a PROFILE_TOKEN secret that can read private repos keeps their totals fresh.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+      - run: npm run render
+      - run: npm run check
+      - name: Commit if something changed
+        run: |
+          git add README.md profile/cards profile/*.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile cards"
+          git push

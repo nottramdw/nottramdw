@@ -1,30 +1,46 @@
-# Hi, I’m Nguyễn Hữu Ngọc Dương
+<!-- Written by profile/render.mjs. Edit profile/config.json, then run: npm run render -->
 
-**Full-stack developer in Hanoi, Vietnam.** I build e-commerce software, AI-assisted workflows, and tools I want to use myself.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img width="100%" src="profile/cards/header-light.svg" alt="Nguyễn Hữu Ngọc Dương. Full-stack developer: AI agents and Rust desktop tools. Hanoi, Vietnam."></picture>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/nguyenhuungocduong/)
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="About: feat: auto-reply bot for BetaZalo (now); learn: Rust and systems programming (this week); release: betaClean v0.3.0 and betaMultiAgent v0.1.0 (Nov 2026); init: first commits on GitHub (2023)."></picture>
+</p>
 
-## Open-source projects
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="Tools I use: TypeScript, React, Next.js, Node.js, Bun, Rust, Tauri, Swift, Python, FastAPI, Laravel, PostgreSQL, Supabase, Docker, MCP, Claude."></picture>
+</p>
 
-### [betaMultiAgent](https://github.com/nottramdw/betaMultiAgent)
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="GitHub activity, private repositories included: 2,015 commits, 47 pull requests, 44 merged pull requests, 28 repositories, 3 releases."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages in public repositories, by code size: TypeScript 70%, Rust 22%, Swift 5%, HTML 2%, JavaScript 1%, Other &lt;1%."></picture>
+</p>
 
-Run Claude and Grok in separate Git worktrees so agents can work on the same repository without sharing a checkout. Set permission rules and spending limits per workflow.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="The last year on GitHub. Contributions: 167 (21 Dec 2025 - 24 Dec 2026). Current streak: 1 day (24 Dec 2026). Longest streak: 3 days (16 Nov 2026 - 18 Nov 2026)."></picture>
+</p>
 
-`TypeScript` · `Node.js` · `Rust` · [Download a release](https://github.com/nottramdw/betaMultiAgent/releases)
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img width="100%" src="profile/cards/projects-light.svg" alt="Things I built: betaMultiAgent, betaClean, BetaZalo, TitanShop."></picture>
+</p>
 
-### [betaClean](https://github.com/nottramdw/betaClean)
+<p align="center">
+  <a href="https://github.com/nottramdw/betaMultiAgent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img width="49%" src="profile/cards/project-1-light.svg" alt="betaMultiAgent: A small team of coding agents. Each one works in its own Git worktree, and a reviewer checks the result before it merges. TypeScript, AI agents, CLI."></picture></a>
+  <a href="https://github.com/nottramdw/betaClean"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img width="49%" src="profile/cards/project-2-light.svg" alt="betaClean: An offline disk cleaner for Windows and macOS. Finds junk, duplicates and malware, and deletes only to the trash. Rust, Tauri, ClamAV."></picture></a>
+</p>
 
-Find large files and duplicates, monitor running processes, and scan locally with ClamAV. Built for Windows and macOS.
+<p align="center">
+  <a href="https://github.com/nottramdw/BetaZalo"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img width="49%" src="profile/cards/project-3-light.svg" alt="BetaZalo: Runs several Zalo accounts side by side on one computer. Each account keeps its own data, and Zalo stays unmodified. Rust, Win32, AppKit."></picture></a>
+  <a href="https://titan-shop-two.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img width="49%" src="profile/cards/project-4-light.svg" alt="TitanShop: Order and warehouse management for shops that sell on several channels. One place for stock, shipping and purchasing. TypeScript, Supabase, Thesis."></picture></a>
+</p>
 
-`Rust` · `Tauri` · `React` · [Download a release](https://github.com/nottramdw/betaClean/releases)
+<p align="center">
+  <a href="https://github.com/nottramdw"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img width="23%" src="profile/cards/link-github-light.svg" alt="GitHub"></picture></a>
+  <a href="https://www.linkedin.com/in/nguyenhuungocduong/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img width="23%" src="profile/cards/link-linkedin-light.svg" alt="LinkedIn"></picture></a>
+  <a href="mailto:nguyenhuungocduonghd@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img width="23%" src="profile/cards/link-email-light.svg" alt="Email"></picture></a>
+</p>
 
-### [BetaZalo](https://github.com/nottramdw/BetaZalo)
-
-Open multiple Zalo desktop accounts on one computer. Each account runs with a separate data directory.
-
-`Rust / Win32` · `Swift / AppKit`
-
-## Selected application work
-
-- **Multi-tenant e-commerce.** At ECOMMUA, I helped build storefronts with per-store themes and domains, and built an MCP service for catalog search and product-description drafting.
-- **Document automation.** For a legal operations team, I built a Laravel queue that extracts fields from Vietnamese paperwork and runs a second check on uncertain results before they enter the case record.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img width="100%" src="profile/cards/footer-light.svg" alt="git push origin main. Everything up-to-date."></picture>
+</p>
