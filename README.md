@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="GitHub activity, private repositories included: 2,015 commits, 47 pull requests, 44 merged pull requests, 28 repositories, 3 releases."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="GitHub activity, private repositories included: 2,018 commits, 48 pull requests, 45 merged pull requests, 28 repositories, 3 releases."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages in public repositories, by code size: TypeScript 70%, Rust 22%, Swift 5%, HTML 2%, JavaScript 1%, Other &lt;1%."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="The last year on GitHub. Contributions: 2,966 (21 Dec 2025 - 24 Dec 2026). Current streak: 18 days (7 Dec 2026 - 24 Dec 2026). Longest streak: 27 days (12 Oct 2026 - 7 Nov 2026)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="The last year on GitHub. Contributions: 2,969 (21 Dec 2025 - 24 Dec 2026). Current streak: 18 days (7 Dec 2026 - 24 Dec 2026). Longest streak: 27 days (12 Oct 2026 - 7 Nov 2026)."></picture>
 </p>
 
 <p align="center">

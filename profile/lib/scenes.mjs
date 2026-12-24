@@ -44,7 +44,7 @@ function agents({ card, x0, y0, pitch, put, at }) {
     const walk = card.animate([
       [0, `opacity:0;transform:translateX(${-travel}px)`], [speed(14), `opacity:0;transform:translateX(${-travel}px)`],
       [speed(14) + 0.2, `opacity:1;transform:translateX(${-travel}px)`],
-      [speed(stop) + 0.9 + i * 0.25, 'opacity:1;transform:none'], [out, 'opacity:1;transform:none'],
+      [speed(stop) + 0.9 + i * 0.25, 'opacity:1;transform:none'], ...card.ruffle(speed(stop) + 0.9 + i * 0.25, 0.7, at(stop)), [out, 'opacity:1;transform:none'],
       [out + 0.5, 'opacity:0;transform:translate(40px,-6px)'], [card.seconds, 'opacity:0;transform:translate(40px,-6px)'],
     ]);
     put(glyph(HEAD, stop, row - 4), 5 + (i % 2), walk);
@@ -77,7 +77,7 @@ function sweep({ card, x0, y0, pitch, cell, put, at }) {
     const move = card.animate([
       [0, `opacity:0;transform:translate(${dx}px,${dy}px) scale(.2)`], [start, `opacity:0;transform:translate(${dx}px,${dy}px) scale(.2)`],
       [start + 0.2, `opacity:1;transform:translate(${dx}px,${dy}px)`], [scan(fc) + 0.2, `opacity:1;transform:translate(${dx}px,${dy}px)`],
-      [scan(fc) + 1.1, 'opacity:1;transform:none'], [out, 'opacity:1;transform:none'],
+      [scan(fc) + 1.1, 'opacity:1;transform:none'], ...card.ruffle(scan(fc) + 1.1, at(c)), [out, 'opacity:1;transform:none'],
       [out + 0.5, 'opacity:0;transform:translate(34px,-7px) scale(.3)'], [card.seconds, 'opacity:0;transform:translate(34px,-7px) scale(.3)'],
     ], 'ease-in-out');
     card.squares(cell(c, r, 2), 4 + Math.floor(rng() * 4), move);
@@ -161,7 +161,7 @@ function windows({ card, pitch, put, at }) {
     for (let d = 0; d < 3; d++) {
       const t = start + 4.2;
       put([[left + 2 + d * 2, 14]], 5, card.animate([
-        [0, 'opacity:.25'], ...[0, 1, 2, 3, 4].flatMap((k) => [[t + k + d * 0.15, 'opacity:.25'], [t + k + d * 0.15 + 0.2, 'opacity:1'], [t + k + d * 0.15 + 0.4, 'opacity:.25']]),
+        [0, 'opacity:.25'], ...[0, 1, 2, 3, 4].filter((k) => t + k + 0.7 < out).flatMap((k) => [[t + k + d * 0.15, 'opacity:.25'], [t + k + d * 0.15 + 0.2, 'opacity:1'], [t + k + d * 0.15 + 0.4, 'opacity:.25']]),
         [out, 'opacity:.25'], [out + 0.4, 'opacity:0'], [out + 0.5, 'opacity:0'], [card.seconds, 'opacity:0']]));
     }
   }
@@ -195,7 +195,7 @@ function orders({ card, x0, y0, pitch, cell, put, at }) {
     const move = card.animate([
       [0, `opacity:0;transform:${go(5, from)}`], [start, `opacity:0;transform:${go(5, from)}`], [start + 0.12, `opacity:1;transform:${go(6, from)}`],
       [start + 0.8, `opacity:1;transform:${go(23, from)}`], [start + 1.05, `opacity:1;transform:${go(24, r)}`],
-      [start + 1.6, 'opacity:1;transform:none'], [out, 'opacity:1;transform:none'],
+      [start + 1.6, 'opacity:1;transform:none'], ...card.ruffle(start + 1.6, at(c)), [out, 'opacity:1;transform:none'],
       [out + 0.5, 'opacity:0;transform:translate(34px,-7px) scale(.3)'], [card.seconds, 'opacity:0;transform:translate(34px,-7px) scale(.3)'],
     ]);
     const shade = 3 + Math.floor(rng() * 5);

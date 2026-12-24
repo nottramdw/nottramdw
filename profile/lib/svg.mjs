@@ -53,9 +53,17 @@ export function square(x, y, size, chip = 0) {
 }
 
 export class Card {
-  constructor({ width, height, theme, seconds = 12, label }) {
+  /**
+   * A card in a README cannot know when it scrolls into view: its clock starts with the page.
+   * So no card may rest for long. built is when its story ends; gusts keep it moving for hold
+   * seconds more, then the wind clears it and it plays again.
+   */
+  constructor({ width, height, theme, built, hold = 4.4, seconds = built + hold + 1.7, gusts, label }) {
+    seconds = Math.round(seconds * 10) / 10;
     Object.assign(this, { width, height, theme, seconds, label });
     this.out = seconds - 1.7; // when the wind starts to clear the card
+    this.gusts = gusts ?? [];
+    if (!gusts) for (let t = built + 0.4; t + 1.4 <= this.out; t += 2.1) this.gusts.push(t);
     this.shades = ramp(theme.squares);
     this.rng = random(label);
     this.body = [];
@@ -84,14 +92,22 @@ export class Card {
   /** The wind reaches the left of a card first. x is 0 to 1 across the card. */
   leaves(x = 0.5) { return this.out + Math.round(clamp(x) * 8) / 10; }
 
+  /** Frames for the gusts that ruffle something between its arrival and its exit. wave: 0 is hit first, 1 last. */
+  ruffle(from, x, wave = x) {
+    const rest = 'opacity:1;transform:none';
+    return this.gusts.map((g) => g + Math.round(clamp(wave) * 8) / 10)
+      .filter((t) => t >= from && t + 0.54 <= this.leaves(x))
+      .flatMap((t) => [[t, rest], [t + 0.16, 'opacity:1;transform:translate(6px,-5px) scale(.84)'], [t + 0.36, 'opacity:1;transform:translate(-2px,1px)'], [t + 0.54, rest]]);
+  }
+
   /** A square arrives, holds, then blows away to the right. */
-  pop(at, x = 0.5) {
+  pop(at, x = 0.5, wave = x) {
     const out = this.leaves(x);
     const start = Math.round(at * 20) / 20;
     return this.animate([
       [0, 'opacity:0;transform:scale(.2)'], [start, 'opacity:0;transform:scale(.2)'],
       [start + 0.16, 'opacity:1;transform:scale(1.18)'],
-      [start + 0.28, 'opacity:1;transform:none'], [out, 'opacity:1;transform:none'],
+      [start + 0.28, 'opacity:1;transform:none'], ...this.ruffle(start + 0.28, x, wave), [out, 'opacity:1;transform:none'],
       [out + 0.5, 'opacity:0;transform:translate(34px,-7px) scale(.3)'],
       [out + 0.51, 'opacity:0;transform:scale(.2)'], [this.seconds, 'opacity:0;transform:scale(.2)'],
     ]);

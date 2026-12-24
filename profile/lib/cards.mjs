@@ -61,7 +61,7 @@ function wanderer(card, x, y, pitch, { from, start, stop, shades = {}, backing }
 }
 
 export function header({ config, theme, face }) {
-  const card = new Card({ width: FULL, height: 420, theme, seconds: 14,
+  const card = new Card({ width: FULL, height: 420, theme, seconds: 14, gusts: [6.4, 10.5],
     label: `${config.fullName}. ${config.role}. ${config.location}.` });
   const rng = random(config.username);
 
@@ -154,27 +154,28 @@ export function about({ config, theme }) {
   const step = 66;
   const top = 128;
   const items = config.about.map((a) => ({ ...a, hash: createHash('sha1').update(a.message).digest('hex').slice(0, 7) }));
-  const card = new Card({ width: FULL, height: top + step * (items.length - 1) + 50, theme,
+  const card = new Card({ width: FULL, height: top + step * (items.length - 1) + 50, theme, built: 1.2 + (items.length - 1) * 0.75,
     label: `About: ${items.map((a) => `${a.message} (${a.date})`).join('; ')}.` });
   card.title('About', '$ git log --graph');
   const [x0, x1, p] = [36, 80, 11];
   const speed = (y) => 0.6 + ((y - top) / step) * 0.75;
+  const down = (y) => (y - top) / (step * items.length); // gusts run down the log
   // The trunk, and a side branch for whatever is still being learned.
-  for (let y = top + p; y < top + step * (items.length - 1); y += p) card.squares(square(x0 + 5, y, 8), 3, card.pop(speed(y), 0.05));
+  for (let y = top + p; y < top + step * (items.length - 1); y += p) card.squares(square(x0 + 5, y, 8), 3, card.pop(speed(y), 0.05, down(y)));
   items.forEach((item, i) => {
     const y = top + i * step;
     if (!item.branch) return;
     const steps = Math.floor(step / p) - 1;
     for (let k = 1; k <= steps; k++) {
       const x = x0 + 5 + ((x1 - x0) * k) / (steps + 1);
-      if (i > 0) card.squares(square(x, y - step + k * p + 3, 8), 2, card.pop(speed(y - step + k * p), 0.05));
-      if (i < items.length - 1) card.squares(square(x, y + step - k * p + 3, 8), 2, card.pop(speed(y + step - k * p), 0.05));
+      if (i > 0) card.squares(square(x, y - step + k * p + 3, 8), 2, card.pop(speed(y - step + k * p), 0.05, down(y - step + k * p)));
+      if (i < items.length - 1) card.squares(square(x, y + step - k * p + 3, 8), 2, card.pop(speed(y + step - k * p), 0.05, down(y + step - k * p)));
     }
   });
   items.forEach((item, i) => {
     const y = top + i * step;
     const at = speed(y);
-    card.squares(square(item.branch ? x1 : x0, y - 5, 19), i ? 5 : 7, card.pop(at, 0.05));
+    card.squares(square(item.branch ? x1 : x0, y - 5, 19), i ? 5 : 7, card.pop(at, 0.05, down(y)));
     let x = 124;
     card.text(x, y + 12, item.hash, { size: 23, fill: card.shades[5], cls: card.fade(at, 0.15, 14) });
     x += 7 * 13.8 + 22;
@@ -191,7 +192,7 @@ export function about({ config, theme }) {
 export function stack({ config, theme }) {
   const tools = config.stack.slice(0, 16);
   const [w, h, gap, top] = [143, 126, 10.3, 92];
-  const card = new Card({ width: FULL, height: Math.round(top + Math.ceil(tools.length / 8) * (h + gap) + 22), theme,
+  const card = new Card({ width: FULL, height: Math.round(top + Math.ceil(tools.length / 8) * (h + gap) + 22), theme, built: 2.1,
     label: `Tools I use: ${tools.map((t) => t.name).join(', ')}.` });
   card.title('Stack', `${tools.length} tools`);
   const rng = random('stack');
@@ -202,7 +203,7 @@ export function stack({ config, theme }) {
     const back = card.animate([[0, 'opacity:0;transform:scaleX(1)'], [at - 0.25, 'opacity:0;transform:scaleX(1)'], [at - 0.1, 'opacity:1;transform:scaleX(1)'],
       [at + 0.15, 'opacity:1;transform:scaleX(0)'], [card.seconds, 'opacity:1;transform:scaleX(0)']]);
     const front = card.animate([[0, 'opacity:1;transform:scaleX(0)'], [at + 0.15, 'opacity:1;transform:scaleX(0)'], [at + 0.45, 'opacity:1;transform:none'],
-      [out, 'opacity:1;transform:none'], [out + 0.45, 'opacity:0;transform:translate(34px,-7px)'], [out + 0.46, 'opacity:0;transform:scaleX(0)'], [card.seconds, 'opacity:0;transform:scaleX(0)']]);
+      ...card.ruffle(at + 0.45, x / FULL), [out, 'opacity:1;transform:none'], [out + 0.45, 'opacity:0;transform:translate(34px,-7px)'], [out + 0.46, 'opacity:0;transform:scaleX(0)'], [card.seconds, 'opacity:0;transform:scaleX(0)']]);
     card.add(`<rect class="${back}" opacity="0" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${card.shades[6]}"/>`);
     card.add(`<g class="${front}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${theme.squares[0]}"/>`);
     // A worn corner on each tile.
@@ -230,7 +231,7 @@ export function stats({ config, theme, data, sample }) {
   // Five towers fit. Anything still at zero gives up its place to the next one in the list.
   const order = [...config.stats].sort((a, b) => (values[a] === 0) - (values[b] === 0)).slice(0, 5);
   const shown = config.stats.filter((k) => order.includes(k));
-  const card = new Card({ width: HALF, height: 392, theme,
+  const card = new Card({ width: HALF, height: 392, theme, built: 2.8,
     label: `${sample ? 'Sample data. ' : ''}GitHub activity${data.withPrivate ? ', private repositories included' : ' in public repositories'}: ${shown.map((k) => `${count(values[k])} ${TOWERS[k][1]}`).join(', ')}.` });
   card.title('Stats', sample ? '' : data.asOf ? `as of ${date(data.asOf)}` : data.withPrivate ? 'private included' : 'public, all time');
   if (sample) card.sampleLabel();
@@ -246,7 +247,7 @@ export function stats({ config, theme, data, sample }) {
     for (let r = 0; r < height; r++) {
       const at = 0.4 + i * 0.16 + r * 0.17;
       const fall = card.animate([[0, 'opacity:0;transform:translateY(-84px)'], [at, 'opacity:0;transform:translateY(-84px)'], [at + 0.08, 'opacity:1;transform:translateY(-74px)'],
-        [at + 0.32, 'opacity:1;transform:translateY(3px)'], [at + 0.4, 'opacity:1;transform:none'], [out, 'opacity:1;transform:none'],
+        [at + 0.32, 'opacity:1;transform:translateY(3px)'], [at + 0.4, 'opacity:1;transform:none'], ...card.ruffle(at + 0.4, (x + 38) / HALF), [out, 'opacity:1;transform:none'],
         [out + 0.5, 'opacity:0;transform:translate(34px,-7px)'], [card.seconds, 'opacity:0;transform:translate(34px,-7px)']]);
       card.add(`<g class="${fall}">`);
       for (let c = 0; c < 4; c++) {
@@ -271,7 +272,7 @@ export function languages({ theme, data, sample }) {
   let spare = 100 - parts.reduce((s, x) => s + x.squares, 0);
   for (const part of [...parts].sort((a, b) => (b.exact % 1) - (a.exact % 1))) if (spare-- > 0) part.squares++;
   const share = (x) => (x.squares ? `${x.squares}%` : '<1%');
-  const card = new Card({ width: HALF, height: 392, theme,
+  const card = new Card({ width: HALF, height: 392, theme, built: 3.8,
     label: `${sample ? 'Sample data. ' : ''}Languages in public repositories, by code size: ${parts.map((x) => `${x.name} ${share(x)}`).join(', ')}.` });
   card.title('Languages', sample ? '' : 'public code');
   if (sample) card.sampleLabel();
@@ -318,7 +319,8 @@ export function streak({ theme, data, sample }) {
     ['Current streak', plural(current.length), range(current)],
     ['Longest streak', plural(longest.length), range(longest)],
   ];
-  const card = new Card({ width: FULL, height: 356, theme, seconds: 13,
+  const perDay = Math.min(0.5, 3 / Math.max(1, longest.length));
+  const card = new Card({ width: FULL, height: 356, theme, built: 3.2 + longest.length * perDay,
     label: `${sample ? 'Sample data. ' : ''}The last year on GitHub. ${facts.map(([a, b, c]) => `${a}: ${b} (${c})`).join('. ')}.` });
   card.title('One year', '');
   if (sample) card.sampleLabel();
@@ -342,10 +344,9 @@ export function streak({ theme, data, sample }) {
       const r = new Date(`${d.date}T00:00:00Z`).getUTCDay();
       byLevel.set(d.level, (byLevel.get(d.level) ?? '') + square(x, y0 + r * p, p - 2.6));
     }
-    for (const [level, d] of byLevel) card.squares(d, levels[level], card.fade(0.3 + w * 0.035, x / FULL));
+    for (const [level, d] of byLevel) card.squares(d, levels[level], card.pop(0.3 + w * 0.035, x / FULL, w / weeks.length));
   });
   // The longest streak lights up one day at a time, each square a little larger than its neighbours.
-  const perDay = Math.min(0.5, 3 / Math.max(1, longest.length));
   let k = 0;
   weeks.forEach((week, w) => week.forEach((d) => {
     if (!marked.has(d.date)) return;
@@ -372,7 +373,7 @@ export function streak({ theme, data, sample }) {
 }
 
 export function projectsHeading({ config, theme }) {
-  const card = new Card({ width: FULL, height: 232, theme, label: `${config.projectsHeading}: ${config.projects.map((x) => x.name).join(', ')}.` });
+  const card = new Card({ width: FULL, height: 232, theme, seconds: 12, gusts: [], label: `${config.projectsHeading}: ${config.projects.map((x) => x.name).join(', ')}.` });
   const p = 8;
   const [cols, rows] = [FULL / p, 29];
   const rng = random('night');
@@ -427,7 +428,7 @@ export function projectsHeading({ config, theme }) {
     card.squares(blade, 4, card.animate([[0, 'transform:skewX(0deg)'], ...[1, 3, 5, 7, 9].flatMap((t) => [[t + sway, 'transform:skewX(-14deg)'], [t + 1 + sway, 'transform:skewX(0deg)']]), [card.seconds, 'transform:skewX(0deg)']], 'ease-in-out'));
   }
   // On the moon the hat would vanish, so here the hat and cloak are a silhouette.
-  wanderer(card, 890, 26 * p, 7, { from: 560, start: 0.5, stop: 5, shades: { 2: 0, 3: 1, 4: 2, 5: 1, 7: 3 }, backing: theme.card });
+  wanderer(card, 890, 26 * p, 7, { from: 560, start: 0.5, stop: 7.5, shades: { 2: 0, 3: 1, 4: 2, 5: 1, 7: 3 }, backing: theme.card });
   card.text(32, 78, config.projectsHeading, { size: 44, bold: true });
   card.brush(32, 98, 420, 6, 6, { at: 0.3 });
   return card.dust(10, 0, 200);
@@ -435,7 +436,7 @@ export function projectsHeading({ config, theme }) {
 
 export function project({ config, theme, index }) {
   const item = config.projects[index];
-  const card = new Card({ width: HALF, height: 436, theme, seconds: 12 + (index % 3) * 0.7,
+  const card = new Card({ width: HALF, height: 436, theme, built: 5.8 + (index % 3) * 0.3, hold: 2.2,
     label: `${item.name}: ${item.description} ${[item.language, ...item.tags].join(', ')}.` });
   scene(card, item, 26, 26, 10);
   card.text(28, 262, item.name, { size: 30, bold: true });
@@ -456,17 +457,18 @@ export function project({ config, theme, index }) {
 
 export function link({ config, theme, index }) {
   const item = config.links[index];
-  const card = new Card({ width: 294, height: 84, theme, seconds: 10 + index, label: item.name });
+  const card = new Card({ width: 294, height: 84, theme, seconds: 3 + index * 0.4, label: item.name });
   icon(card, item.icon, 26, 26, 32);
   card.text(76, 50, item.name, { size: 23, bold: true });
   const arrow = [[0, 3], [1, 2], [2, 1], [3, 0], [1, 0], [2, 0], [3, 1], [3, 2]];
-  const nudge = card.animate([[0, 'transform:none'], [2 + index * 0.4, 'transform:none'], [2.3 + index * 0.4, 'transform:translate(5px,-5px)'], [2.7 + index * 0.4, 'transform:none'], [card.seconds, 'transform:none']], 'ease-in-out');
+  const at = 0.6 + index * 0.3;
+  const nudge = card.animate([[0, 'transform:none'], [at, 'transform:none'], [at + 0.3, 'transform:translate(6px,-6px)'], [at + 0.7, 'transform:none'], [card.seconds, 'transform:none']], 'ease-in-out');
   card.squares(arrow.map(([c, r]) => square(244 + c * 6, 31 + r * 6, 5.4)).join(''), 6, nudge);
   return card;
 }
 
 export function footer({ theme }) {
-  const card = new Card({ width: FULL, height: 208, theme, label: 'git push origin main. Everything up-to-date.' });
+  const card = new Card({ width: FULL, height: 208, theme, seconds: 11.4, gusts: [7.2], label: 'git push origin main. Everything up-to-date.' });
   const command = '$ git push origin main';
   [...command].forEach((c, i) => c !== ' ' && card.text(32 + i * 14.4, 54, c, { size: 24, bold: true, cls: card.fade(0.2 + i * 0.045, 0.1) }));
   const [p, floor, cols, start, stop] = [19, 150, 64, 1.4, 6.6];
