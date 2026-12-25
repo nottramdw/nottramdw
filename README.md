@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="The last year on GitHub. Contributions: 2,970 (21 Dec 2025 - 24 Dec 2026). Current streak: 18 days (7 Dec 2026 - 24 Dec 2026). Longest streak: 27 days (12 Oct 2026 - 7 Nov 2026)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="The last year on GitHub. Contributions: 3,007 (21 Dec 2025 - 25 Dec 2026). Current streak: 19 days (7 Dec 2026 - 25 Dec 2026). Longest streak: 27 days (12 Oct 2026 - 7 Nov 2026)."></picture>
 </p>
 
 <p align="center">
