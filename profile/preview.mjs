@@ -1,6 +1,7 @@
-// Local preview: the real README.md in GitHub's light and dark themes. http://localhost:4173
+// Local preview: the real README.md in GitHub's light and dark themes, with the cards on this disk. http://localhost:4173
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { CARDS_URL } from './lib/images.mjs';
 
 const port = Number(process.env.PORT ?? 4173);
 const cards = new URL('./cards/', import.meta.url);
@@ -37,7 +38,7 @@ createServer(async (req, res) => {
   const forced = search === MOTION;
   try {
     if (path === '/') {
-      let html = page(await readFile(new URL('../README.md', import.meta.url), 'utf8'), forced);
+      let html = page((await readFile(new URL('../README.md', import.meta.url), 'utf8')).replace(CARDS_URL, 'profile/cards/'), forced);
       if (forced) html = html.replace(/(<img[^>]*src="[^"]+\.svg)/g, `$1${MOTION}`);
       return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(html);
     }

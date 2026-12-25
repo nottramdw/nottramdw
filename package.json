@@ -10,6 +10,7 @@
   "scripts": {
     "fetch": "node profile/fetch.mjs",
     "render": "node profile/render.mjs",
+    "pin": "node profile/pin.mjs",
     "check": "node profile/check.mjs",
     "preview": "node profile/preview.mjs"
   },

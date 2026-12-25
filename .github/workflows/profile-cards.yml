@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # README.md points at the commit that last changed the cards
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -33,14 +35,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - run: npm run render
       - run: npm run check
-      - name: Commit if something changed
+      - name: Push new cards
         run: |
-          git add README.md profile/cards profile/*.json
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update profile cards"
+          git add profile/cards profile/*.json
+          git diff --cached --quiet || git commit -m "chore: update profile cards"
+          git push
+      # Fails, and leaves the live README alone, if jsDelivr cannot serve the new cards.
+      - run: npm run pin
+      - name: Push README
+        run: |
+          git add README.md
+          git diff --cached --quiet || git commit -m "chore: point README at the new cards"
           git push

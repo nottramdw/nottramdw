@@ -2,6 +2,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as cards from './lib/cards.mjs';
+import { cardsUrl } from './lib/images.mjs';
 import { portrait } from './lib/portrait.mjs';
 import { sampleData } from './lib/sample.mjs';
 import { esc } from './lib/svg.mjs';
@@ -22,6 +23,7 @@ try {
 }
 
 const face = await portrait(fileURLToPath(new URL(config.photo.file, root)), config.photo);
+const base = cardsUrl(config.username);
 const shared = { config, data, sample, face };
 const links = config.links.map((l, index) => ({ ...l, index })).filter((l) => l.url);
 
@@ -54,7 +56,7 @@ const rows = await Promise.all(layout.map(async (row) => {
       await writeFile(new URL(`${file}-${name}.svg`, out), await card.render());
       written.add(`${file}-${name}.svg`);
     }
-    const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${file}-dark.svg"><img width="${width}" src="profile/cards/${file}-light.svg" alt="${esc(alt)}"></picture>`;
+    const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}${file}-dark.svg"><img width="${width}" src="${base}${file}-light.svg" alt="${esc(alt)}"></picture>`;
     return href ? `<a href="${esc(href)}">${picture}</a>` : picture;
   }));
   return `<p align="center">\n  ${images.join('\n  ')}\n</p>`;

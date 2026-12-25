@@ -24,6 +24,7 @@ await Promise.all(files.map(async (file) => {
 
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const used = [...readme.matchAll(/profile\/cards\/([\w-]+\.svg)/g)].map((m) => m[1]);
+if (/(?:src|srcset)="(?!https:\/\/cdn\.jsdelivr\.net\/gh\/[\w.-]+\/[\w.-]+@[0-9a-f]{40}\/profile\/cards\/)/.test(readme)) problems.push('README.md: an image is not pinned to a commit on jsDelivr');
 for (const file of used) if (!files.includes(file)) problems.push(`README.md: ${file} is missing`);
 for (const file of files) if (!used.includes(file)) problems.push(`${file}: not used in README.md`);
 for (const [tag] of readme.matchAll(/<img[^>]*>/g)) if (!/alt="[^"]+"/.test(tag)) problems.push(`README.md: no alt text on ${tag}`);
